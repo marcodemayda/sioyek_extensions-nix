@@ -28,7 +28,7 @@
           python = pkgs.python3;
 
           sioyek-extensions = python.pkgs.buildPythonPackage {
-            pname = "sioyek-python-extensions";
+            pname = "sioyek";
             version = "0.31.11";
 
             src = extensions-src;
@@ -61,15 +61,22 @@
                 --replace-fail "from PyPDF2 import" "from pypdf import"
             '';
 
+            # Upstream wants 3.1, but we're past that in nixpgs
+            pythonRelaxDeps = [
+              "googletrans"
+            ];
+
             # Not available in nixpkgs
             # only paper_downloader depends on them
             # TODO build them ourselves or something so everything works
             pythonRemoveDeps = [
               "PyPaperBot"
+              "pypaperbot"
               "libgen-api"
 
               # deprecated, marked unsafe. Replacecd with pypdf
               "PyPDF2"
+              "pypdf2"
             ];
 
             doCheck = false;
